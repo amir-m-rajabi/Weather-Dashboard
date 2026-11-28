@@ -71,7 +71,9 @@ export async function reverseGeocode(latitude, longitude, language = "en") {
         lon: longitude,
         format: "jsonv2",
         addressdetails: 1,
-        "accept-language": language
+        "accept-language": language,
+        zoom: 5,
+        namedetails: 1
     });
 
     const response = await fetch(
@@ -90,16 +92,21 @@ export async function reverseGeocode(latitude, longitude, language = "en") {
 
     const address = data.address;
 
-    const cityName =
-        address.city ||
-        address.town ||
-        address.village ||
-        address.municipality ||
-        address.hamlet;
+    const cityName = cleanRegionName(
+    data.namedetails?.[`name:${language}`] ||
+    address.city ||
+    address.town ||
+    address.village ||
+    address.municipality ||
+    address.hamlet ||
+    address.state
+    );
 
     if (!cityName) {
         return null;
     }
+
+    const provinceName = cleanRegionName(address.state);
 
     return {
         id: `${data.osm_type}-${data.osm_id}`,
@@ -109,6 +116,12 @@ export async function reverseGeocode(latitude, longitude, language = "en") {
         latitude: Number(latitude),
         longitude: Number(longitude),
         timezone: null,
-        admin1: address.state
+        admin1: provinceName
     };
+}
+
+function cleanRegionName(name) {
+    return name
+        ?.replace(/\s+(Province|State|Region|Prefecture|Governorate)$/i, "")
+        .trim();
 }

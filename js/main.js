@@ -156,6 +156,11 @@ async function loadWeather(city) {
 
         appState.weatherData = weatherData
 
+        overviewRoot.innerHTML = renderOverview(
+            appState.weatherData,
+            city
+        );
+
         weeklyForecastRoot.innerHTML = renderWeeklyForecast(
             appState.weatherData
         );

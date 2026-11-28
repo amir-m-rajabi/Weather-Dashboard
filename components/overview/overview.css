@@ -1,78 +1,142 @@
 /* City Overview Box */
-.city_overview_box{
+.city_overview_box {
     width: 100%;
     height: 100%;
     display: flex;
-    background-image: url(../../assets/image/default-city.jpg);
+    gap: 12px;
+    /* background-image: url("../../assets/image/default-city.jpg"); */
     background-size: contain;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    /* background-position: center; */
     border-radius: var(--radius-md);
     color: var(--color-text-third);
     box-shadow: var(--shadow-md);
+    overflow: hidden;
 }
 
-.overview_cityImage_box{
-    width: 63%;
+/* Left Section - City Overview */
+.overview_cityImage_box {
+    width: 62%;
     height: 100%;
-    background-size: cover;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    border-radius: var(--radius-md) 0 0 var(--radius-md);
-    gap: var(--spacing-lg);
+    justify-content: space-between;
     padding: var(--spacing-xl);
-    background: linear-gradient(rgba(40, 40, 40, 0.500));
+    background: linear-gradient(
+        rgba(25, 25, 25, 0.20),
+        rgba(25, 25, 25, 0.45)
+    );
+    border-radius: var(--radius-md);
 }
 
-.overview_cityInformation_box{
-    width: 37%;
-    height: 100%;
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    background-color: rgba(25, 25, 25, 0.900);
-    
-    /* backdrop-filter: blur(10px); */
+/* City Location */
+.overview_cityLocation {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
+    gap: 5px;
+    min-width: 0;
 }
 
-.overview_cityName{
-    font-size: 4rem;
+.overview_cityName {
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: 1px;
     text-transform: capitalize;
-    letter-spacing: 3px;
+    line-height: 1.2;
+
+    max-width: 100%;
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
-.overview_cityTemperature_box{
+.overview_cityCountry {
+    font-size: var(--font-size-lg);
+    opacity: 0.85;
+}
+
+/* Temperature */
+.overview_cityTemperature_box {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
 }
 
-.overview_NumberTemperature{
-    font-size: 3rem;
-}
-.overview_weatherCondition{
-    font-size: 1.5rem;
+.overview_NumberTemperature {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
 }
 
-.cityInfomationDataBox{
+.overview_temperatureIcon {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.overview_weatherCondition {
+    font-size: 1.5rem;
+    margin-top: 12px;
+    text-transform: capitalize;
+}
+
+.overview_feelsLike {
+    font-size: var(--font-size-md);
+    margin-top: 6px;
+    opacity: 0.85;
+}
+
+/* Right Section - Weather Information */
+.overview_cityInformation_box {
+    width: 38%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: var(--spacing-lg);
+
+    background: rgba(20, 30, 40, 0.38);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-md);
+}
+
+/* Information Items */
+.cityInfomationDataBox {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: start;
-    gap: var(--spacing-xl);
-    padding-left: var(--spacing-lg);
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-sm);
     font-size: var(--font-size-lg);
 }
-.cityTitleInfomationBox{
+
+.cityTitleInfomationBox {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-.iconTitleInfomation{
+
+.iconTitleInfomation {
     width: 20px;
     height: 20px;
+    flex-shrink: 0;
 }
-.cityTitleInfomation{
+
+.cityTitleInfomation {
     text-transform: capitalize;
+}
+
+.cityDataInformation {
+    font-weight: 600;
+    white-space: nowrap;
 }

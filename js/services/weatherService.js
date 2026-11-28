@@ -27,8 +27,7 @@ export async function getWeather(latitude, longitude,timezone) {
     const params = new URLSearchParams({
         latitude: latitude,
         longitude: longitude,
-        current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
-        daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,daylight_duration",
+        current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure,uv_index",        daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,daylight_duration",
         timezone: timezone,
         past_days: weekdayIndex,
         forecast_days: 7 - weekdayIndex
