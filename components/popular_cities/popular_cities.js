@@ -12,11 +12,13 @@ export function renderPopularCities(cities) {
                         <p class="popular_city_time">--:--</p>
                     </div>
 
-                    <img
-                        class="popular_city_icon"
-                        src="./assets/icon/icon-sun.svg"
-                        alt=""
-                    />
+                    <div class="popular_city_icon-wrapper">
+                        <img
+                            class="popular_city_icon"
+                            src="./assets/icon/icon-sun.svg"
+                            alt=""
+                        />
+                    </div>
 
                     <p class="popular_city_temperature">--°</p>
 

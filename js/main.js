@@ -8,6 +8,7 @@ import { searchCities } from "./services/geocodingService.js";
 import { appState } from "./state/appState.js";
 import { getWeather, getCurrentWeather } from "../js/services/weatherService.js";
 import { getWeatherIcon } from "../js/utils/weatherUtils.js";
+import { initTheme } from "./utils/themeManager.js";
 
 let currentCities = [];
 
@@ -59,6 +60,7 @@ popularCitiesRoot.innerHTML = renderPopularCities(popularCities)
 globeRoot.innerHTML = renderGlobe();
 sunTimelineRoot.innerHTML = renderSunTimeline()
 
+initTheme();
 initGlobe(selectCity);
 initSunTimeline();
 initPopularCitiesClock();

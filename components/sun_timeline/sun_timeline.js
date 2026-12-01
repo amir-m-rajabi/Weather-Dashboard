@@ -6,7 +6,14 @@ export function renderSunTimeline(){
     
         <div class="sun-timeline_box">
           <div class="sun-chart">
-                        <svg class="sun-chart-svg" viewBox="0 0 450 220">
+            <svg class="sun-chart-svg" viewBox="0 0 450 220">
+
+            <defs>
+                <linearGradient id="sunGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FACC15" />
+                    <stop offset="100%" stop-color="#F97316" />
+                </linearGradient>
+            </defs>
 
               <!-- Filled Daylight Area -->
               <path class="sun-progress-area" d="" />

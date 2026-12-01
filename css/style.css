@@ -6,37 +6,64 @@
 
 /* Variables */
 
-:root{
+/* ==============================
+   Design Tokens
+================================= */
+
+:root {
 
     /* Typography */
-    
-    --font-primary: Arial, sens-serif;
+
+    --font-primary: "Inter", "Segoe UI", Arial, sans-serif;
 
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-md: 1rem;
-    --font-size-lg: 1.25rem;
+    --font-size-lg: 1.125rem;
     --font-size-xl: 1.5rem;
     --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
 
     --font-weight-normal: 400;
     --font-weight-medium: 500;
+    --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
 
-    /* Colors - Light Theme */
+    /* Light Theme Colors */
 
-    --color-background: #f3f5f7;
-    --color-surface: #ffffff;
+    --color-background: #EEF3F9;
 
-    --color-primary: #2878a8;
-    --color-secondary: #68a6a8;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #F8FAFC;
+    --color-surface-hover: #EAF2F9;
 
-    --color-text-primary: #202b36;
-    --color-text-secondary: #718096;
-    --color-text-third: #ffffff;
+    --color-primary: #0284C7;
+    --color-secondary: #0D9488;
 
-    --color-border: #e2e8f0;
+    --color-text-primary: #172B45;
+    --color-text-secondary: #64748B;
+    --color-text-tertiary: #94A3B8;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border: #DCE5EF;
+
+    --color-accent-soft: rgba(2, 132, 199, 0.12);
+
+    --shadow-sm: 0 2px 8px rgba(23, 43, 69, 0.05);
+    --shadow-md: 0 8px 24px rgba(23, 43, 69, 0.08);
+    --shadow-lg: 0 16px 40px rgba(23, 43, 69, 0.12);
+
+    --background-gradient:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(13, 148, 136, 0.10), transparent 35%),
+        #EEF3F9;
+
+    --overview-gradient:
+        linear-gradient(135deg, #D9F0FF 0%, #B8DCEB 50%, #D7F3ED 100%);
+
+    --glass-background: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.65);
 
 
     /* Spacing */
@@ -48,18 +75,21 @@
     --spacing-xl: 2rem;
     --spacing-2xl: 3rem;
 
-    
+
     /* Border Radius */
 
-    --radius-sm: 0.375rem;
+    --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
-    --radius-xl: 1.5rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1.5rem;
 
-    /* Shadows */
 
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    /* Transitions */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
 
 
     /* Layout */
@@ -74,16 +104,71 @@
     --dashboard-gap-xl: 1.5rem;
 }
 
+
+/* ==============================
+   Dark Theme
+================================= */
+
+[data-theme="dark"] {
+
+    --color-background: #0B1220;
+
+    --color-surface: #151F32;
+    --color-surface-elevated: #1C2940;
+    --color-surface-hover: #253650;
+
+    --color-primary: #38BDF8;
+    --color-secondary: #2DD4BF;
+
+    --color-text-primary: #F1F5F9;
+    --color-text-secondary: #A3B2C7;
+    --color-text-tertiary: #71839C;
+    --color-text-inverse: #0B1220;
+
+    --color-border: #2A3A52;
+
+    --color-accent-soft: rgba(56, 189, 248, 0.14);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.16);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.30);
+
+    --background-gradient:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(45, 212, 191, 0.08), transparent 35%),
+        #0B1220;
+
+    --overview-gradient:
+        linear-gradient(135deg, #102D48 0%, #16415B 50%, #123D43 100%);
+
+    --glass-background: rgba(21, 31, 50, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
 /* Base  */
 
-body{
-    width: 100vw;
-    height: 100vh;
-    /* background-image: url(../assets/image/light-background_theme.jpg); */
-    background-image: url(../assets/image/dark-background_theme.jpg);
-    background-size: cover;
-    backdrop-filter: blur(5px);
+html {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--background-gradient);
+
+    color: var(--color-text-primary);
+    font-family: var(--font-primary);
+
     padding-top: var(--spacing-sm);
+
+    transition:
+        background var(--transition-normal),
+        color var(--transition-normal);
 }
 
 /* Header */

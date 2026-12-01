@@ -1,20 +1,23 @@
 import { reverseGeocode } from "../../js/services/geocodingService.js";
 import { getTimezone } from "../../js/services/weatherService.js";
+import { applyMapTheme } from "./mapStyle.js";
+
+import * as maplibregl from "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
 
 let globeMap = null;
 let selectedMarker = null;
 
+
+// Render Globe Container
+
 export function renderGlobe() {
-
     return `
-            <div id="globe-map"></div>
+        <div id="globe-map"></div>
     `;
-
 }
 
 
-import * as maplibregl from "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
-
+// Initialize Globe Map
 
 export function initGlobe(onCitySelect) {
 
@@ -24,7 +27,7 @@ export function initGlobe(onCitySelect) {
 
         style: "https://tiles.openfreemap.org/styles/liberty",
 
-        center: [35,40],
+        center: [35, 40],
 
         zoom: 2.5,
 
@@ -35,34 +38,67 @@ export function initGlobe(onCitySelect) {
     globeMap = map;
 
 
+    // Map Navigation Controls
+
     map.addControl(
-      new maplibregl.NavigationControl({
-        showZoom: true,
-        showCompass: false
-      }),
-      "top-right"
+        new maplibregl.NavigationControl({
+            showZoom: true,
+            showCompass: false
+        }),
+        "top-right"
     );
 
-    let selectedMarker = null;
+
+    // Inspect Map Layers
+
+    map.on("load", () => {
+
+    // Get current dashboard theme
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme") || "light";
+        
+        // Apply custom map theme
+        applyMapTheme(map, currentTheme);
+        
+        // Reveal map after applying custom styles
+        document.querySelector("#globe-map").classList.add("is-ready");
+        
+        
+        // Listen for theme changes
+        window.addEventListener("themechange", event => {
+        
+            const newTheme = event.detail.theme;
+        
+            applyMapTheme(map, newTheme);
+        
+        });
+    
+    });
+
+
+    // Handle Map Click
 
     map.on("click", async event => {
 
-    const longitude = event.lngLat.lng;
-    const latitude = event.lngLat.lat;
+        const longitude = event.lngLat.lng;
+        const latitude = event.lngLat.lat;
 
-    try {
-    
-        const city = await reverseGeocode(latitude, longitude);
-    
-        if (!city) {
-            console.log("No city found at this location.");
-            return;
-        }
-      
-        city.timezone = await getTimezone(latitude, longitude);
-        onCitySelect(city);
+        try {
 
-        
+            const city = await reverseGeocode(latitude, longitude);
+
+            if (!city) {
+                console.log("No city found at this location.");
+                return;
+            }
+
+            city.timezone = await getTimezone(latitude, longitude);
+
+            onCitySelect(city);
+
+
+            // Update Selected Marker
+
             if (selectedMarker) {
                 selectedMarker.remove();
             }
@@ -72,20 +108,21 @@ export function initGlobe(onCitySelect) {
             })
                 .setLngLat([longitude, latitude])
                 .addTo(map);
-        
-      
-        // console.log("Selected location:", city);
-      
-    } catch (error) {
-    
-        console.error("Map selection error:", error);
-    
-    }
 
-  });
+
+        } catch (error) {
+
+            console.error("Map selection error:", error);
+
+        }
+
+    });
 
     return map;
 }
+
+
+// Update Globe Location
 
 export function updateGlobeLocation(latitude, longitude) {
 

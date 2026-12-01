@@ -34,12 +34,13 @@ export function renderWeeklyForecast(weatherData) {
 
                     <span class="weekly-forecast_date">${month} / ${day}</span>
                 </div>
-
-                <img
-                    class="weekly-forecast_icon"
-                    src="./assets/icon/weather/${icon}"
-                    alt=""
-                />
+                <div class="weekly-forecast_icon-wrapper">
+                    <img
+                        class="weekly-forecast_icon"
+                        src="./assets/icon/weather/${icon}"
+                        alt=""
+                    />
+                </div>
 
                 <div class="weekly-forecast_temperatures">
                     <p class="weekly-forecast_temperature_high">

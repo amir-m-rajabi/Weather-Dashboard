@@ -1,49 +1,254 @@
-/* popular-cities */
+/* ========================================
+   POPULAR CITIES
+======================================== */
 
-.popular_cities_box{
+.popular_cities_box {
     width: 100%;
     height: 100%;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    /* background-color: #2878a8; */
+
+    gap: var(--spacing-sm);
 }
-.popular_citie_item{
+
+
+/* ========================================
+   CITY ITEM
+======================================== */
+
+.popular_citie_item {
     width: 100%;
-    height: 70px;
-    margin-inline: auto; 
-    /* border: 1px solid white; */
-    border-radius: var(--radius-md);
+    flex: 1;
+    min-height: 0;
+
     display: flex;
-    color: white;
     align-items: center;
     justify-content: space-around;
-    background-color: #151515;
+
+    padding: var(--spacing-sm);
+
+    background: var(--glass-background);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+    color: var(--color-text-primary);
+
     cursor: pointer;
-    transition: all 200ms ease-in-out;
+
+    transition:
+        transform var(--transition-normal),
+        background var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
 }
-.popular_citie_item:hover{
-    background-color: #0c0c0c;
-    transform: scale(1.02);
+
+
+/* Hover Effect */
+
+.popular_citie_item:hover {
+    transform: translateY(-3px);
+
+    background: var(--color-surface-hover);
+
+    border-color: var(--color-primary);
+
+    box-shadow: var(--shadow-md);
 }
-.popular_city_info{
+
+
+/* ========================================
+   CITY INFORMATION
+======================================== */
+
+.popular_city_info {
+    min-width: 0;
     width: 35%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+
+    gap: var(--spacing-xs);
 }
-.popular_city_name{
+
+
+.popular_city_name {
+    max-width: 100%;
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--color-text-primary);
+
     text-transform: capitalize;
-    font-size: 1.3rem;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-.popular_city_time{
-    font-size: 0.8rem;
+
+
+.popular_city_time {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    color: var(--color-text-secondary);
 }
-.popular_city_icon{
-    width: 45px;
+
+
+/* ========================================
+   WEATHER ICON BACKGROUND
+======================================== */
+
+.popular_city_icon-wrapper {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    isolation: isolate;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        rgba(56, 189, 248, 0.22),
+        rgba(13, 148, 136, 0.16)
+    );
+
+    border: 1px solid rgba(56, 189, 248, 0.18);
+
+    box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.45),
+        0 5px 15px rgba(56, 189, 248, 0.10);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
 }
-.popular_city_temperature{
-    font-size: 1.5rem;
-    color: rgb(255, 255, 255);
+
+
+/* Soft Glow */
+
+.popular_city_icon-wrapper::before {
+    content: "";
+
+    position: absolute;
+    inset: -5px;
+
+    border-radius: inherit;
+
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.20),
+        transparent 70%
+    );
+
+    filter: blur(8px);
+
+    z-index: -1;
+}
+
+
+/* Weather Icon */
+
+.popular_city_icon {
+    width: 76%;
+    height: 76%;
+
+    object-fit: contain;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Icon Hover */
+
+.popular_citie_item:hover .popular_city_icon-wrapper {
+    transform: scale(1.08);
+
+    box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.5),
+        0 7px 20px rgba(56, 189, 248, 0.18);
+}
+
+
+/* ========================================
+   TEMPERATURE
+======================================== */
+
+.popular_city_temperature {
+    width: 30px;
+    text-align: center;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+
+    color: var(--color-primary);
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .popular_citie_item {
+        padding: var(--spacing-xs);
+    }
+
+    .popular_city_name {
+        font-size: var(--font-size-sm);
+    }
+
+    .popular_city_temperature {
+        font-size: var(--font-size-lg);
+    }
+
+    .popular_city_icon-wrapper {
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .popular_cities_box {
+        overflow-y: auto;
+    }
+
+    .popular_citie_item {
+        flex: 0 0 70px;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .popular_citie_item,
+    .popular_city_icon-wrapper {
+        transition: none;
+    }
+
 }
