@@ -108,8 +108,8 @@
 ======================================== */
 
 .popular_city_icon-wrapper {
-    width: 54px;
-    height: 54px;
+    width: clamp(45px, 4vw, 50px);
+    height: clamp(45px, 4vw, 50px);
     flex-shrink: 0;
 
     display: flex;
@@ -198,57 +198,4 @@
     color: var(--color-primary);
 
     white-space: nowrap;
-}
-
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 900px) {
-
-    .popular_citie_item {
-        padding: var(--spacing-xs);
-    }
-
-    .popular_city_name {
-        font-size: var(--font-size-sm);
-    }
-
-    .popular_city_temperature {
-        font-size: var(--font-size-lg);
-    }
-
-    .popular_city_icon-wrapper {
-        width: 44px;
-        height: 44px;
-    }
-
-}
-
-
-@media (max-width: 600px) {
-
-    .popular_cities_box {
-        overflow-y: auto;
-    }
-
-    .popular_citie_item {
-        flex: 0 0 70px;
-    }
-
-}
-
-
-/* ========================================
-   ACCESSIBILITY
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .popular_citie_item,
-    .popular_city_icon-wrapper {
-        transition: none;
-    }
-
 }

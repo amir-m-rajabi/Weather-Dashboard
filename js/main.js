@@ -167,11 +167,42 @@ async function loadWeather(city) {
             appState.weatherData
         );
 
+        scrollToTodayForecast()
+
         // console.log("Weather Data:", weatherData);
 
     } catch (error) {
         console.error("Weather request failed:", error);
     }
+}
+
+function scrollToTodayForecast() {
+
+    const forecastBox = weeklyForecastRoot.querySelector(
+        ".weekly-forecast_box"
+    );
+
+    const todayItem = forecastBox?.querySelector(
+        ".weekly-forecast_item.is-today"
+    );
+
+    if (!forecastBox || !todayItem) return;
+
+    const boxRect = forecastBox.getBoundingClientRect();
+    const itemRect = todayItem.getBoundingClientRect();
+
+    const itemCenter =
+        itemRect.left + itemRect.width / 2;
+
+    const boxCenter =
+        boxRect.left + boxRect.width / 2;
+
+    const distance = itemCenter - boxCenter;
+
+    forecastBox.scrollBy({
+        left: distance,
+        behavior: "smooth"
+    });
 }
 
 function updatePopularCitiesTime() {

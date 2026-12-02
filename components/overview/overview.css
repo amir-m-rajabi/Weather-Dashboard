@@ -223,6 +223,7 @@ html[data-theme="dark"] .overview_cityImage_box {
 .overview_cityInformation_box {
     width: 38%;
     height: 100%;
+    container-type: inline-size;
 
     padding: var(--spacing-lg);
 
@@ -285,8 +286,8 @@ html[data-theme="dark"] .overview_cityImage_box {
 
 
 .cityTitleInfomationBox svg {
-    width: 21px;
-    height: 21px;
+    width: clamp(15px, 5cqw, 21px);
+    height: clamp(15px, 5cqw, 21px);
 
     flex-shrink: 0;
 
@@ -295,7 +296,7 @@ html[data-theme="dark"] .overview_cityImage_box {
 
 
 .cityTitleInfomation {
-    font-size: var(--font-size-sm);
+    font-size: clamp(0.65rem, 6cqw, var(--font-size-sm));
     font-weight: var(--font-weight-medium);
 
     color: var(--color-text-secondary);
@@ -309,7 +310,7 @@ html[data-theme="dark"] .overview_cityImage_box {
 ======================================== */
 
 .cityDataInformation {
-    font-size: var(--font-size-md);
+    font-size: clamp(11px, 7cqw, var(--font-size-sm));
     font-weight: var(--font-weight-bold);
 
     color: var(--color-text-primary);
@@ -317,96 +318,26 @@ html[data-theme="dark"] .overview_cityImage_box {
     white-space: nowrap;
 }
 
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 900px) {
-
-    .overview_cityImage_box {
-        padding: var(--spacing-lg);
+@media (max-width:580px) {
+    .overview_cityImage_box{
+        width: 50%;
     }
-
-    .overview_cityInformation_box {
-        padding: var(--spacing-md);
+    .overview_cityInformation_box{
+        width: 50%;
     }
-
-    .cityInfomationDataBox {
-        padding: var(--spacing-xs);
-    }
-
-    .cityTitleInfomation {
-        font-size: var(--font-size-xs);
-    }
-
-    .cityDataInformation {
-        font-size: var(--font-size-sm);
-    }
-
-    .cityTitleInfomationBox svg {
-        width: 18px;
-        height: 18px;
-    }
-
 }
 
-
-@media (max-width: 600px) {
-
-    .city_overview_box {
+@media (max-width:460px) {
+    .city_overview_box{
+        display: flex;
         flex-direction: column;
-
-        height: auto;
-        min-height: 420px;
+        
     }
-
-    .overview_cityImage_box {
+    .overview_cityImage_box{
         width: 100%;
-        min-height: 240px;
     }
-
-    .overview_cityInformation_box {
+    .overview_cityInformation_box{
         width: 100%;
-        min-height: 170px;
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        gap: var(--spacing-sm);
-
-        border-left: none;
-        border-top: 1px solid var(--color-border);
+        /* display: none; */
     }
-
-    .cityInfomationDataBox {
-        justify-content: flex-start;
-        gap: var(--spacing-sm);
-    }
-
-}
-
-
-@media (max-width: 400px) {
-
-    .overview_cityImage_box {
-        padding: var(--spacing-lg);
-    }
-
-    .overview_cityInformation_box {
-        padding: var(--spacing-sm);
-    }
-
-    .cityTitleInfomationBox {
-        gap: 5px;
-    }
-
-    .cityTitleInfomation {
-        font-size: 0.7rem;
-    }
-
-    .cityDataInformation {
-        font-size: var(--font-size-xs);
-    }
-
 }

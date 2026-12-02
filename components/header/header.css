@@ -40,7 +40,7 @@
     color: var(--color-text-primary);
 
     font-family: var(--font-primary);
-    font-size: var(--font-size-2xl);
+    font-size: clamp(1.2rem , 4vw , var(--font-size-2xl));
     font-weight: var(--font-weight-bold);
 
     letter-spacing: -0.5px;
@@ -378,99 +378,29 @@ html[data-theme="light"] .theme_toggle_moon {
     font-size: var(--font-size-xs);
 }
 
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 700px) {
-
-    .header {
-        width: calc(100% - 2rem);
+@media (max-width:580px) {
+    .container_header{
+        width: 100%;
+        align-items: center;
+        
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        grid-template-areas: "logo toggleTheme"
+                            "searchBox searchBox";
     }
-
-    .container_header {
-        gap: var(--spacing-sm);
+    .logo{
+        grid-area: logo;
+        justify-self: start;
     }
-
-    .logo {
-        font-size: var(--font-size-xl);
+    .serach_box{
+        grid-area: searchBox;
+        width: 100%;
     }
-
-    .serach_box {
-        width: 55%;
+    .theme_box{
+        grid-area: toggleTheme;
+        justify-self: end;
     }
-
-    .theme_box {
-        width: 68px;
-        height: 40px;
-    }
-
-    .theme_toggle_thumb {
-        width: 30px;
-        height: 30px;
-    }
-
-    .theme_toggle_icon {
-        width: 30px;
-        height: 30px;
-    }
-
-    html[data-theme="dark"] .theme_toggle_thumb {
-        transform: translateX(28px);
-    }
-}
-
-
-@media (max-width: 450px) {
-
-    .container_header {
-        gap: var(--spacing-xs);
-    }
-
-    .logo {
-        font-size: var(--font-size-lg);
-    }
-
-    .serach_box {
-        width: 50%;
-        height: 40px;
-    }
-
-    #search_input {
-        font-size: var(--font-size-xs);
-        letter-spacing: 0.5px;
-    }
-
-    #search_input::placeholder {
-        letter-spacing: 0.5px;
-    }
-
-    .search_btn {
-        width: 38px;
-    }
-
-    .theme_box {
-        width: 62px;
-        height: 36px;
-    }
-
-    .theme_toggle_thumb {
-        width: 26px;
-        height: 26px;
-    }
-
-    .theme_toggle_icon {
-        width: 26px;
-        height: 26px;
-    }
-
-    .theme_toggle_icon svg {
-        width: 16px;
-        height: 16px;
-    }
-
-    html[data-theme="dark"] .theme_toggle_thumb {
-        transform: translateX(26px);
+    .dashboard{
+        margin-top: 4rem;
     }
 }

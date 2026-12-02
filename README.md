@@ -89,8 +89,3 @@ The project uses a modular structure to keep components, services, utilities, an
 
 - GitHub: [@amir-m-rajabi](https://github.com/amir-m-rajabi)
 - Live Demo: [Weather Dashboard](https://amir-m-rajabi.github.io/Weather-Dashboard/)
-
-
-<p align="center">
-  Built with ☁️ and JavaScript.
-</p>

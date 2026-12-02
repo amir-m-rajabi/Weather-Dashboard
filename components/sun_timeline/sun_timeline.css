@@ -7,13 +7,15 @@
     height: 100%;
 
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: center;
 
     padding: var(--spacing-md);
 
     position: relative;
     overflow: hidden;
+
+    container-type: inline-size;
 
     background:
         radial-gradient(
@@ -68,16 +70,40 @@
 
 
 /* ========================================
+   SHARED CONTENT WRAPPER
+======================================== */
+
+.sun-timeline_content {
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+
+    margin-inline: auto;
+    margin-left: 2rem;
+
+    display: grid;
+
+    grid-template-rows: minmax(0, 1fr) auto;
+
+    gap: var(--spacing-sm);
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ========================================
    SUN CHART
 ======================================== */
 
 .sun-chart {
-    position: relative;
-
     width: 100%;
-    margin: 0;
+    min-width: 0;
+    min-height: 0;
 
-    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 
@@ -87,8 +113,9 @@
     width: 100%;
     height: auto;
 
+    max-height: 100%;
+
     overflow: visible;
-    margin-left: 1.4rem;
 }
 
 
@@ -202,104 +229,83 @@
 ======================================== */
 
 .sun-times {
-    width: 92%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin: -0.5rem auto 0;
+    width: 100%;
+    min-height: 75px;
 
     position: relative;
-    z-index: 1;
 }
 
 
+/* ========================================
+   TIME ITEMS
+======================================== */
+
 .sun-time {
+    position: absolute;
+    top: 0;
+
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    gap: var(--spacing-xs);
+    gap: clamp(2px, 1cqw, 6px);
 
-    min-width: 90px;
+    white-space: nowrap;
 }
 
 
-/* Sunrise & Sunset Icons */
+/* Sunset - Left Endpoint */
+
+.sun-time.sunset {
+    left: 8.8889%;
+
+    transform: translateX(-50%);
+}
+
+
+/* Sunrise - Right Endpoint */
+
+.sun-time.sunrise {
+    left: 80%;
+
+    transform: translateX(-50%);
+}
+
+
+/* ========================================
+   ICONS
+======================================== */
 
 .sun-time svg {
-    width: 25px;
-    height: 25px;
+    width: clamp(17px, 5cqw, 25px);
+    height: clamp(17px, 5cqw, 25px);
 
     stroke: var(--color-secondary);
     stroke-width: 1.5;
 
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
+    flex-shrink: 0;
 }
 
 
-/* Labels */
+/* ========================================
+   LABELS
+======================================== */
 
 .sun-time-label {
-    font-size: var(--font-size-sm);
+    font-size: clamp(10px, 3.2cqw, var(--font-size-sm));
     font-weight: var(--font-weight-medium);
 
     color: var(--color-text-secondary);
 }
 
 
-/* Time Values */
+/* ========================================
+   TIME VALUES
+======================================== */
 
 .sun-time-value {
-    font-size: var(--font-size-md);
+    font-size: clamp(12px, 3.6cqw, var(--font-size-md));
     font-weight: var(--font-weight-semibold);
 
     color: var(--color-text-primary);
-}
-
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 900px) {
-
-    .sun-timeline_box {
-        padding: var(--spacing-sm);
-    }
-
-    .sun-times {
-        width: 95%;
-    }
-
-    .sun-time {
-        min-width: 75px;
-    }
-
-    .sun-time-label {
-        font-size: var(--font-size-xs);
-    }
-
-    .sun-time-value {
-        font-size: var(--font-size-sm);
-    }
-
-}
-
-
-@media (max-width: 600px) {
-
-    .sun-timeline_box {
-        min-height: 260px;
-    }
-
-    .sun-chart {
-        margin-top: var(--spacing-md);
-    }
-
-    .sun-times {
-        margin-top: 0;
-    }
-
 }

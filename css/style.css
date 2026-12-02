@@ -159,6 +159,8 @@ body {
     width: 100%;
     min-height: 100vh;
 
+    padding: 0.5rem 1rem;
+
     background: var(--background-gradient);
 
     color: var(--color-text-primary);
@@ -214,7 +216,7 @@ body {
 /* Dashboard Section */
 .dashboard_section {
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
+    /* box-shadow: var(--shadow-sm); */
     
     /* background-color: var(--color-surface); */
     /* border: 1px solid var(--color-border); */
@@ -222,7 +224,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 310px;
+    height: 295px;
     color: white;
     position: relative;
     z-index: 1;
@@ -247,4 +249,70 @@ body {
 
 .dashboard_popular-cities{
     grid-area: popular;
+}
+
+
+@media (max-width:1200px) {
+
+    .header{
+        margin-top: 0.5rem;
+    }
+
+    .dashboard{
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas:
+        "city city city city city city city city sunTimeLine sunTimeLine sunTimeLine sunTimeLine"
+        "forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast"
+        "popular popular popular popular globe globe globe globe globe globe globe globe"
+    }
+    .dashboard{
+        height: auto;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width:1050px) {
+    .dashboard{
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas:
+        "city city city city city city city city popular popular popular popular"
+        "forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast"
+        "sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine globe globe globe globe globe globe"
+    }
+    .dashboard_popular-cities{
+        display: block;
+    }
+}
+
+@media (max-width:800px) {
+    .dashboard{
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas:
+        "city city city city city city city city city city city city"
+        "forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast"
+        "sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine popular popular popular popular popular"
+        "globe globe globe globe globe globe globe globe globe globe globe globe";
+    }
+    .dashboard_popular-cities{
+        display: block;
+    }
+}
+
+@media (max-width:580px) {
+
+    .dashboard{
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas:
+        "city city city city city city city city city city city city"
+        "forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast forecast"
+        "sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine sunTimeLine"
+        "popular popular popular popular popular popular popular popular popular popular popular popular"
+        "globe globe globe globe globe globe globe globe globe globe globe globe";
+    }
+    .dashboard_popular-cities{
+        display: block;
+    }
+    .dashboard_city-overview{
+        height: 100%;
+    }
 }
